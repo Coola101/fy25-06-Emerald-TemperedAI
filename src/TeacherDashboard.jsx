@@ -21,7 +21,13 @@ import { useNavigate } from "react-router-dom";
 
 export default function TeacherDashboard() {
   const navigate = useNavigate();
+  const [selectedCourse, setSelectedCourse] = useState("");
   
+
+  const changeCourse = (e) => {
+    setSelectedCourse(e.target.value)
+  }
+
   const handleLogout = () => {
     navigate("/");
   };
@@ -31,7 +37,7 @@ export default function TeacherDashboard() {
       <div className="flex w-11/12 h-5/6 rounded-2xl shadow-xl overflow-hidden bg-white/70 backdrop-blur-md">
         
         {/* Header*/}
-        <div className="w-12/12 gap-1 flex flex-col">
+        <div className="flex-1 flex flex-col">
           {/* Instructor Info */}
           <div className="h-14 border-b p-4 flex flex-col gap-6">
             {/* Instructor Header */}
@@ -51,7 +57,11 @@ export default function TeacherDashboard() {
             {/* Select Course */}
             <div className="h-18 w-full mb-4 flex flex-col gap-1">
               <div>
-                <select className="w-full bg-[#FFFFFF]/80 border rounded-md px-3 py-2">
+                <select 
+                className="w-full bg-[#FFFFFF]/80 border rounded-md px-3 py-2"
+                value={selectedCourse}
+                onChange={(e) => changeCourse(e)}
+                >
                   <option value="">Choose a course</option>
                   <option value="CS252 INTRO TO UNIX FOR PROGRAMMERS">CS252 INTRO TO UNIX FOR PROGRAMMERS</option>
                   <option value="CS 381 INTRO TO DISCRETE STRUCTURES">CS 381 INTRO TO DISCRETE STRUCTURES</option>
@@ -78,56 +88,104 @@ export default function TeacherDashboard() {
           </div>
 
           {/* Tabs */}
-          <div className="w-full h-full flex flex-row gap-0">
+          <div className="w-full h-0 flex-1 flex flex-row gap-0">
             
             {/* Students */}
-            <div className="w-5/16 h-full items-center flex-col border-r">
-              <label className="block h-8 text-center font-semibold border-b">Students</label>
-              <div className="flex-1 h-full overflow-y-scroll p-4 flex flex-col gap-1">
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Tootoot McBumbersnazzle</h1>
-                <h1>Fiddlehead</h1>
+            <div className="w-5/16 flex flex-col border-r">
+              <label className="block text-center font-semibold border-b">Students</label>
+              <div className="flex-1 overflow-y-scroll p-4 flex flex-col gap-1">
+
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Tootoot McBumbersnazzle
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Fiddleford
+                </div>
               </div>
             </div>
 
             {/* Conversations */}
-            <div className="w-5/16 flex-col border-r">
+            <div className="w-5/16 flex-1 flex flex-col border-r">
               <label className="block text-center font-semibold border-b">Conversations</label>
-              <div className="flex-1 h-1/2 overflow-y-scroll p-4 flex flex-col gap-1">
-                <h1>Conversation 1</h1>
-                <h1>Conversation 2</h1>
-                <h1>Conversation 3</h1>
-                <h1>Conversation 4</h1>
+              <div className="overflow-y-scroll p-4 flex-1 flex flex-col gap-1">
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Conversation 1
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Conversation 2
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Conversation 3
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Conversation 4
+                </div>
               </div>
             </div>
 
             {/* Assignments */}
-            <div className="w-6/16 flex-col">
+            <div className="w-6/16 flex-1 flex flex-col">
               <label className="block text-center font-semibold border-b">Assignments</label>
-              <div className="flex-1 h-1/2 overflow-y-scroll p-4 flex flex-col gap-1">
-                <h1>Assignment 1</h1>
-                <h1>Assignment 2</h1>
-                <h1>Assignment 3</h1>
-                <h1>Assignment 4</h1>
+              <div className="overflow-y-scroll p-4 flex-1 flex flex-col gap-1">
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Assignment 1
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Assignment 2
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Assignment 3
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Assignment 4
+                </div>
+                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                  Semester Project
+                </div>
               </div>
             </div>
 
           </div>
-          <div className="w-full h-1/8 border-t"></div>
+          <div className="w-full border-t flex"></div>
        </div>
       </div>
     </div>
