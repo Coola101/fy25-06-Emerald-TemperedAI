@@ -22,10 +22,38 @@ import { useNavigate } from "react-router-dom";
 export default function TeacherDashboard() {
   const navigate = useNavigate();
   const [selectedCourse, setSelectedCourse] = useState("");
+  const [selectedAssignment, setSelectedAssignment] = useState("");
+  const [selectedStudent, setSelectedStudent] = useState("");
   
 
   const changeCourse = (e) => {
+    setSelectedStudent(null)
+    setSelectedAssignment(null)
     setSelectedCourse(e.target.value)
+  }
+  const changeStudent = (e) => {
+    setSelectedStudent(e.target.value)
+  }
+  const changeAssignment = (e) => {
+    setSelectedAssignment(e.target.value)
+  }
+
+  const addStudent = () => {
+    navigate("/teacher-dashboard")
+  }
+
+  const newCourse = () => {
+    navigate("/create-course")
+  }
+  const editCourse = () => {
+    navigate("/create-course")
+  }
+
+  const newAssignment = () => {
+    navigate("/create-assignment")
+  }
+  const editAssignment = () => {
+    navigate("/create-assignment")
   }
 
   const handleLogout = () => {
@@ -71,16 +99,28 @@ export default function TeacherDashboard() {
               </div>
               {/* Course Modification Buttons */}
               <div className="items-center justify-between flex flex-row gap-1">
-                <button className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90">
+                <button 
+                onClick={addStudent}
+                className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90"
+                >
                   Add Student
                 </button>
-                <button className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90">
+                <button 
+                onClick={newAssignment}
+                className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90"
+                >
                   New Assignment
                 </button>
-                <button className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90">
+                <button 
+                onClick={editCourse}
+                className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90"
+                >
                   Edit Course
                 </button>
-                <button className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90">
+                <button 
+                onClick={newCourse}
+                className="w-full bg-[#FFFFFF]/80 text-[#4a3f35] font-semibold py-2 border rounded-md hover:bg-[#F0EAD8]/90"
+                >
                   New Course
                 </button>
               </div>
@@ -95,50 +135,96 @@ export default function TeacherDashboard() {
               <label className="block text-center font-semibold border-b">Students</label>
               <div className="flex-1 overflow-y-scroll p-4 flex flex-col gap-1">
 
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Phil Err
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                value="Clipe Pisode"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Clipe Pisode
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Nul Val'u
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Leah Billatee
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Dane Joe
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Mustur Ketcha
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Victor F. Stein
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Guy Cow
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Dean D'line
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Hunter Mann
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Buck Cypher
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Mina Girl
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Tim Fo'dinna
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Tootoot McBumbersnazzle
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Null Poindexter
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
-                  Fiddleford
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeStudent(e)}
+                >
+                  Lassy Name
                 </div>
               </div>
             </div>
@@ -147,16 +233,28 @@ export default function TeacherDashboard() {
             <div className="w-5/16 flex-1 flex flex-col border-r">
               <label className="block text-center font-semibold border-b">Conversations</label>
               <div className="overflow-y-scroll p-4 flex-1 flex flex-col gap-1">
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => viewConversation(e)}
+                >
                   Conversation 1
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => viewConversation(e)}
+                >
                   Conversation 2
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => viewConversation(e)}
+                >
                   Conversation 3
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => viewConversation(e)}
+                >
                   Conversation 4
                 </div>
               </div>
@@ -166,19 +264,34 @@ export default function TeacherDashboard() {
             <div className="w-6/16 flex-1 flex flex-col">
               <label className="block text-center font-semibold border-b">Assignments</label>
               <div className="overflow-y-scroll p-4 flex-1 flex flex-col gap-1">
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeAssignment(e)}
+                >
                   Assignment 1
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeAssignment(e)}
+                >
                   Assignment 2
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeAssignment(e)}
+                >
                   Assignment 3
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeAssignment(e)}
+                >
                   Assignment 4
                 </div>
-                <div className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer">
+                <div 
+                className="border rounded px-2 py-1 hover:bg-gray-100 click:bg-blue-100 cursor-pointer"
+                onClick={(e) => changeAssignment(e)}
+                >
                   Semester Project
                 </div>
               </div>
