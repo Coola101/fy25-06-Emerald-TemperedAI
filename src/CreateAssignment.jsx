@@ -1,4 +1,6 @@
-import React from "react";
+
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 /**
  * Purpose: Provides the main dashboard interface for teachers.
  * 
@@ -18,8 +20,15 @@ import React from "react";
  * - Logout function needs to be added
  */
 export default function CreateAssignment() {
+  const navigate = useNavigate();
+  const [selectedCourse, setSelectedCourse] = useState("");
+  
+  const handleSubmit = () => {
+    navigate("/teacher-dashboard")
+  }
+
   return (
-    <div className="flex items-center justify-center h-screen bg-gradient-to-r from-[#496677]/80 to-[#F0EAD8]">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-[#496677]/80 to-[#F0EAD8]">
       <div className="w-[600px] bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
@@ -31,7 +40,7 @@ export default function CreateAssignment() {
         <div className="mb-4">
           <label className="block font-semibold mb-1">Select Course</label>
           <select className="w-full border rounded-md px-3 py-2">
-            <option value="">Choose a course</option>
+            <option value="">{selectedCourse || "Choose a course"}</option>
             <option value="CS252 INTRO TO UNIX FOR PROGRAMMERS">CS252 INTRO TO UNIX FOR PROGRAMMERS</option>
             <option value="CS 381 INTRO TO DISCRETE STRUCTURES">CS 381 INTRO TO DISCRETE STRUCTURES</option>
             <option value="STAT330 INTRO-PROBABILITY & STAT">STAT330 INTRO-PROBABILITY & STAT</option>
@@ -39,15 +48,26 @@ export default function CreateAssignment() {
           </select>
         </div>
 
-        {/* Select Assignment */}
+        {/* Name Assignment */}
         <div className="mb-4">
-          <label className="block font-semibold mb-1">Select Assignment</label>
-          <select className="w-full border rounded-md px-3 py-2">
-            <option value="">Choose an assignment</option>
-            <option value="Prototype 1">Prototype 1</option>
-            <option value="CIQ journal">CIQ journal</option>
-            <option value="ADTS: Working with Classes">Lab Report</option>
-          </select>
+          <label className="block font-semibold mb-1">Assignment Title</label>
+          <input
+              type="text"
+              className="w-full flex-1 border rounded-md px-3 py-2"
+              placeholder="Input Course Title Here"
+          >
+
+          </input>
+        </div>
+
+        {/* Describe Assignment */}
+        <div className="mb-4">
+          <label className="block font-semibold mb-1">Assignment Description</label>
+          <input
+              type="text"
+              className="w-full h-48 overflow-y-auto flex-1 border rounded-md px-3 py-2"
+              placeholder="Input Course Title Here"
+          ></input>
         </div>
 
         {/* Options: (radio: one option at a time) */}
@@ -78,7 +98,10 @@ export default function CreateAssignment() {
         </div>
 
         {/* Button */}
-        <button className="w-full bg-[#F0EAD8]/80 text-[#4a3f35] font-semibold py-2 rounded-lg shadow-md hover:bg-[#F0EAD8]/90">
+        <button 
+        onClick={handleSubmit}
+        className="w-full bg-[#F0EAD8]/80 text-[#4a3f35] font-semibold py-2 rounded-lg shadow-md hover:bg-[#F0EAD8]/90"
+        >
           Create Assignment
         </button>
       </div>

@@ -5,9 +5,11 @@ import TeacherLogin from "./TeacherLogin";
 import StudentDashboard from "./StudentDashboard";
 import TeacherDashboard from "./TeacherDashboard";
 import CreateAssignment from "./CreateAssignment";
+import CreateCourse from "./CreateCourse";
 import ForgotPassword from "./ForgotPassword";
 
 function App() {
+  
   return (
     <Router>
       <Routes>
@@ -20,6 +22,7 @@ function App() {
         <Route path="/student-dashboard" element={<StudentDashboard />} />
         <Route path="/teacher-dashboard" element={<TeacherDashboard />} />
         <Route path="/create-assignment" element={<CreateAssignment />} />
+        <Route path="/create-course" element={<CreateCourse />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
     </Router>

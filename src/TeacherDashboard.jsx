@@ -56,6 +56,10 @@ export default function TeacherDashboard() {
     navigate("/create-assignment")
   }
 
+  const viewConversation = () => {
+    navigate("/teacher-dashboard")
+  }
+
   const handleLogout = () => {
     navigate("/");
   };
@@ -298,7 +302,6 @@ export default function TeacherDashboard() {
             </div>
 
           </div>
-          <div className="w-full border-t flex"></div>
        </div>
       </div>
     </div>
